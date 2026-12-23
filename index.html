@@ -16,16 +16,19 @@ html,body{height:100%;margin:0;background:var(--bg);color:var(--text);font-famil
 .row{display:flex;align-items:center}
 .bar{justify-content:space-between;padding:16px}
 .logo{font-size:26px;font-weight:700;margin:0}
-.link{background:none;border:0;color:var(--muted);font-size:14px;cursor:pointer}
-.card{display:flex;align-items:center;gap:14px;background:var(--surface);border-radius:16px;padding:16px;margin-bottom:12px}
+.link{background:none;border:0;color:var(--muted);font-size:14px;cursor:pointer;padding:8px}
+.link.acc{color:var(--accent)}
+.card{display:flex;align-items:center;gap:14px;background:var(--surface);border-radius:16px;padding:14px;margin-bottom:12px}
 .card .info{flex:1;min-width:0}
 .card .nm{font-size:18px;font-weight:700}
 .card .st{color:var(--muted);margin-top:2px;font-size:14px}
-.av{border-radius:50%;object-fit:cover;background:var(--line);flex:none;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.av{border-radius:50%;object-fit:cover;background:var(--line);flex:none;display:flex;align-items:center;justify-content:center;overflow:hidden;width:56px;height:56px;font-size:26px}
 .btn{border:0;border-radius:20px;padding:10px 16px;font-weight:800;font-size:14px;background:var(--accent2);color:var(--bg);cursor:pointer}
 .btn:disabled{background:var(--line);color:var(--muted)}
-.big{width:100%;padding:16px;border-radius:14px;font-size:16px;margin-top:20px}
-input{width:100%;background:var(--surface);color:var(--text);border:0;border-radius:12px;padding:14px;margin-bottom:12px;font-size:16px;outline:none}
+.btn.sec{background:var(--surface);color:var(--text)}
+.big{width:100%;padding:16px;border-radius:14px;font-size:16px;margin-top:16px}
+input,textarea{width:100%;background:var(--surface);color:var(--text);border:0;border-radius:12px;padding:14px;margin-bottom:12px;font-size:16px;outline:none;font-family:inherit}
+textarea{resize:none;height:90px}
 label{display:block;color:var(--muted);margin:8px 0}
 .chips{display:flex;flex-wrap:wrap}
 .chip{border:0;border-radius:20px;padding:10px 14px;margin:0 8px 8px 0;background:var(--surface);color:var(--text);font-weight:600;font-size:15px;cursor:pointer}
@@ -33,17 +36,40 @@ label{display:block;color:var(--muted);margin:8px 0}
 .tabs{display:flex;border-top:1px solid var(--line)}
 .tabs button{flex:1;padding:16px;background:none;border:0;color:var(--muted);font-weight:600;font-size:15px;cursor:pointer}
 .tabs button.on{color:var(--accent)}
-.empty{color:var(--muted);text-align:center;margin-top:60px;padding:0 20px}
+.empty{color:var(--muted);text-align:center;margin-top:60px;padding:0 20px;line-height:1.5}
 .msg{max-width:80%;padding:10px 14px;border-radius:16px;margin-bottom:8px;font-size:16px;word-wrap:break-word}
 .msg.me{margin-left:auto;background:var(--accent);color:var(--bg)}
 .msg.them{background:var(--surface)}
 .chatbar{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
 .chatbar input{margin:0;border-radius:20px}
 .chathead{display:flex;align-items:center;gap:12px;padding:16px;border-bottom:1px solid var(--line)}
-.chathead button{background:none;border:0;color:var(--accent);font-size:16px;cursor:pointer;margin-right:4px}
+.chathead button{background:none;border:0;color:var(--accent);font-size:16px;cursor:pointer}
 .hero{font-size:40px;font-weight:800;margin:20px 0 0}
-.sub{color:var(--muted);margin:0 0 28px}
+.sub{color:var(--muted);margin:0 0 24px}
 .center{display:flex;flex:1;align-items:center;justify-content:center;color:var(--muted);padding:20px;text-align:center}
+.seg{display:flex;background:var(--surface);border-radius:12px;padding:4px;margin-bottom:16px}
+.seg button{flex:1;border:0;background:none;color:var(--muted);padding:10px;border-radius:10px;font-weight:700;font-size:15px;cursor:pointer}
+.seg button.on{background:var(--accent);color:var(--bg)}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:8px}
+.slot{position:relative;aspect-ratio:4/5;background:var(--surface);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:30px;overflow:hidden;cursor:pointer}
+.slot img{width:100%;height:100%;object-fit:cover}
+.slot .x{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:13px;cursor:pointer}
+.deck{display:flex;flex-direction:column;gap:12px}
+.pic{position:relative;aspect-ratio:4/5;max-height:58vh;width:100%;margin:0 auto;border-radius:20px;overflow:hidden;background:var(--surface);cursor:pointer}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.nopic{height:100%;display:flex;align-items:center;justify-content:center;font-size:60px}
+.shade{position:absolute;left:0;right:0;bottom:0;padding:48px 16px 16px;background:linear-gradient(transparent,rgba(0,0,0,.78))}
+.pn{font-size:26px;font-weight:800}
+.ps{display:inline-block;margin-top:6px;background:var(--accent);color:var(--bg);font-weight:700;font-size:13px;padding:4px 10px;border-radius:12px}
+.dots{position:absolute;top:10px;left:12px;right:12px;display:flex;gap:6px}
+.dots span{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.35)}
+.dots span.on{background:#fff}
+.bio{margin:0;padding:0 4px;line-height:1.45;color:var(--text);white-space:pre-wrap;word-wrap:break-word}
+.acts{display:flex;justify-content:center;gap:28px}
+.round{width:64px;height:64px;border-radius:50%;border:0;font-size:28px;cursor:pointer;background:var(--surface)}
+.round.no{color:var(--muted)}
+.round.yes{background:var(--accent2);color:var(--bg)}
+.cnt{text-align:center;color:var(--muted);font-size:13px}
 </style>
 </head>
 <body>
@@ -61,29 +87,37 @@ const SUPABASE_KEY = 'sb_publishable_mKBeZJzXg3P0ImgaNoP9pA_KISmNOck';
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const STATUSES = ['Solteiro(a)', 'Só curtindo', 'Procurando papo', 'Enrolado(a)'];
-const EMOJIS = ['😎', '🦋', '🔥', '🌙', '🍸', '👾', '🌸', '⚡'];
 
-let uid = null, me = null, tab = 'people', other = null;
-let people = [], liked = new Set(), matches = [], msgs = [], channel = null;
-let jStatus = STATUSES[1], jEmoji = EMOJIS[0], jFile = null;
-let blocked = new Set();
-try { blocked = new Set(JSON.parse(localStorage.getItem('misty_blocked') || '[]')); } catch (e) {}
+let uid = null, me = null, partyCode = null;
+let tab = 'people', other = null, photoIdx = 0, authMode = 'login', slotPick = 0;
+let people = [], matches = [], liked = new Set(), msgs = [], channel = null, timer = null;
+let form = { photos: [null, null, null], files: [null, null, null], previews: [null, null, null], status: STATUSES[1], editing: false };
+
+const loadSet = (k) => { try { return new Set(JSON.parse(localStorage.getItem(k) || '[]')); } catch (e) { return new Set(); } };
+const saveSet = (k, s) => { try { localStorage.setItem(k, JSON.stringify([...s])); } catch (e) {} };
+let blocked = loadSet('misty_blocked'), passed = loadSet('misty_passed');
 
 const app = document.getElementById('app');
+const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const av = (p, px = 56) => p.photo_url
-  ? `<img class="av" style="width:${px}px;height:${px}px" src="${esc(p.photo_url)}" alt="">`
-  : `<div class="av" style="width:${px}px;height:${px}px;font-size:${Math.round(px * 0.55)}px">${p.emoji}</div>`;
+const tr = (m) => /invalid login/i.test(m) ? 'E-mail ou senha incorretos.'
+  : /already registered/i.test(m) ? 'Esse e-mail já tem conta. Toque em "Entrar".'
+  : /password/i.test(m) && /6|short|least/i.test(m) ? 'A senha precisa ter pelo menos 6 caracteres.' : m;
+const avatar = (p, px = 56) => (p.photos && p.photos[0])
+  ? `<img class="av" style="width:${px}px;height:${px}px" src="${esc(p.photos[0])}" alt="">`
+  : `<div class="av" style="width:${px}px;height:${px}px">👤</div>`;
+const pathFromUrl = (u) => (u.split('/avatars/')[1] || '').split('?')[0];
 
-function resizeToBlob(file, size = 480) {
+function resizeToBlob(file, w = 800, h = 1000) {
   return new Promise((res, rej) => {
     const img = new Image();
     const url = URL.createObjectURL(file);
     img.onload = () => {
-      const s = Math.min(img.width, img.height);
-      const c = document.createElement('canvas');
-      c.width = c.height = size;
-      c.getContext('2d').drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, size, size);
+      const ratio = w / h;
+      let sw = img.width, sh = img.width / ratio;
+      if (sh > img.height) { sh = img.height; sw = sh * ratio; }
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      c.getContext('2d').drawImage(img, (img.width - sw) / 2, (img.height - sh) / 2, sw, sh, 0, 0, w, h);
       URL.revokeObjectURL(url);
       c.toBlob((b) => (b ? res(b) : rej(new Error('Falha ao processar a foto'))), 'image/jpeg', 0.8);
     };
@@ -95,215 +129,348 @@ function resizeToBlob(file, size = 480) {
 // ---------- início ----------
 async function init() {
   try {
-    let { data: { session } } = await sb.auth.getSession();
-    if (!session) {
-      const { error } = await sb.auth.signInAnonymously();
-      if (error) throw error;
-    }
-    const { data: { user } } = await sb.auth.getUser();
-    uid = user.id;
-    const { data } = await sb.from('profiles').select('*').eq('id', uid).maybeSingle();
-    if (data) { me = data; startApp(); } else showJoin();
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) return showAuth();
+    if (session.user.is_anonymous) { await sb.auth.signOut(); return showAuth(); }
+    uid = session.user.id;
+    await afterLogin();
   } catch (e) {
     app.innerHTML = '<div class="center">Não consegui conectar.<br>' + esc(e.message || e) + '</div>';
   }
 }
 
-// ---------- entrar na festa ----------
-function showJoin() {
-  jFile = null;
+async function afterLogin() {
+  const { data: prof } = await sb.from('profiles').select('*').eq('id', uid).maybeSingle();
+  if (!prof) return showProfileForm(false);
+  me = prof;
+  const { data: mem } = await sb.from('party_members').select('party_code').eq('user_id', uid).maybeSingle();
+  if (!mem) { partyCode = null; return showJoinParty(); }
+  partyCode = mem.party_code;
+  startApp();
+}
+
+// ---------- login / cadastro ----------
+function showAuth() {
   app.innerHTML = `
   <div class="scroll">
     <h1 class="hero">misty</h1>
-    <p class="sub">Veja quem está na festa agora.</p>
-    <input id="jcode" placeholder="Código da festa" autocapitalize="characters" autocomplete="off">
-    <input id="jname" placeholder="Seu nome" maxlength="30" autocomplete="off">
-    <input id="jage" placeholder="Idade" inputmode="numeric" maxlength="2">
-    <label>Sua foto (opcional)</label>
-    <div class="row" style="gap:14px;margin-bottom:8px">
-      <div id="jprev" class="av" style="width:72px;height:72px;font-size:30px">📷</div>
-      <button class="chip" id="jpick" type="button" style="margin:0">Escolher foto</button>
-      <input type="file" id="jfile" accept="image/*" hidden>
-    </div>
-    <label>Seu status</label>
-    <div class="chips" id="jstatus">${STATUSES.map((s) => `<button class="chip ${s === jStatus ? 'on' : ''}" data-v="${esc(s)}">${esc(s)}</button>`).join('')}</div>
-    <label>Seu emoji (aparece se você não pôr foto)</label>
-    <div class="chips" id="jemoji">${EMOJIS.map((e) => `<button class="chip ${e === jEmoji ? 'on' : ''}" data-v="${e}" style="font-size:22px">${e}</button>`).join('')}</div>
-    <button class="btn big" id="jgo">Entrar na festa</button>
+    <p class="sub">Descubra quem está na festa.</p>
+    <div class="seg"><button id="m-login" class="${authMode === 'login' ? 'on' : ''}">Entrar</button><button id="m-signup" class="${authMode === 'signup' ? 'on' : ''}">Criar conta</button></div>
+    <input id="aemail" type="email" placeholder="E-mail" autocomplete="email">
+    <input id="apass" type="password" placeholder="Senha (mínimo 6 caracteres)" autocomplete="${authMode === 'login' ? 'current-password' : 'new-password'}">
+    <button class="btn big" id="ago">${authMode === 'login' ? 'Entrar' : 'Criar conta'}</button>
+    <p class="sub" style="margin-top:16px;font-size:13px">Use um e-mail que você acessa: ele é o seu login. Guarde sua senha, ainda não há recuperação automática.</p>
   </div>`;
-  pick('jstatus', (v) => { jStatus = v; });
-  pick('jemoji', (v) => { jEmoji = v; });
-  document.getElementById('jpick').onclick = () => document.getElementById('jfile').click();
-  document.getElementById('jfile').onchange = (e) => {
-    const f = e.target.files[0]; if (!f) return;
-    if (!f.type.startsWith('image/')) return alert('Escolha uma imagem.');
-    jFile = f;
-    document.getElementById('jprev').innerHTML = `<img src="${URL.createObjectURL(f)}" style="width:100%;height:100%;object-fit:cover" alt="">`;
-  };
-  document.getElementById('jgo').onclick = join;
+  $('m-login').onclick = () => { authMode = 'login'; showAuth(); };
+  $('m-signup').onclick = () => { authMode = 'signup'; showAuth(); };
+  $('ago').onclick = doAuth;
+  $('apass').onkeydown = (e) => { if (e.key === 'Enter') doAuth(); };
 }
 
-function pick(id, set) {
-  const box = document.getElementById(id);
+async function doAuth() {
+  const email = $('aemail').value.trim();
+  const password = $('apass').value;
+  if (!email || password.length < 6) return alert('Informe o e-mail e uma senha com pelo menos 6 caracteres.');
+  const btn = $('ago'); const label = btn.textContent;
+  btn.disabled = true; btn.textContent = 'Aguarde...';
+  const res = authMode === 'signup' ? await sb.auth.signUp({ email, password }) : await sb.auth.signInWithPassword({ email, password });
+  btn.disabled = false; btn.textContent = label;
+  if (res.error) return alert(tr(res.error.message));
+  if (!res.data.session) return alert('Conta criada! Confirme seu e-mail para entrar.');
+  uid = res.data.session.user.id;
+  await afterLogin();
+}
+
+async function signOut() {
+  if (channel) { sb.removeChannel(channel); channel = null; }
+  await sb.auth.signOut();
+  uid = null; me = null; partyCode = null; other = null; people = []; matches = [];
+  authMode = 'login'; showAuth();
+}
+
+// ---------- perfil (criar / editar) ----------
+function showProfileForm(editing) {
+  form.editing = editing;
+  form.photos = [0, 1, 2].map((i) => (editing && me.photos[i]) || null);
+  form.files = [null, null, null]; form.previews = [null, null, null];
+  form.status = editing ? me.status : STATUSES[1];
+  app.innerHTML = `
+  <div class="scroll">
+    <h1 class="hero" style="font-size:30px">${editing ? 'Editar perfil' : 'Crie seu perfil'}</h1>
+    <p class="sub">${editing ? 'Atualize como você aparece na festa.' : 'É assim que os outros vão te ver. Você só faz isso uma vez.'}</p>
+    <label>Suas fotos (pelo menos 1)</label>
+    <div class="slots" id="slots"></div>
+    <input type="file" id="pfile" accept="image/*" hidden>
+    <label>Nome</label>
+    <input id="pname" maxlength="30" autocomplete="off" value="${editing ? esc(me.name) : ''}">
+    <label>Idade</label>
+    <input id="page" inputmode="numeric" maxlength="2" value="${editing ? me.age : ''}">
+    <label>Sobre você</label>
+    <textarea id="pbio" maxlength="300" placeholder="Conte um pouco sobre você...">${editing ? esc(me.bio || '') : ''}</textarea>
+    <label>Seu status</label>
+    <div class="chips" id="pstatus">${STATUSES.map((s) => `<button class="chip ${s === form.status ? 'on' : ''}" data-v="${esc(s)}">${esc(s)}</button>`).join('')}</div>
+    <button class="btn big" id="psave">Salvar perfil</button>
+    ${editing ? '<button class="link" id="pcancel" style="width:100%;margin-top:8px">Cancelar</button>' : '<button class="link" id="pout" style="width:100%;margin-top:8px">Sair da conta</button>'}
+  </div>`;
+  drawSlots();
+  $('slots').onclick = (ev) => {
+    const rm = ev.target.closest('[data-rm]');
+    if (rm) { const i = +rm.dataset.rm; form.photos[i] = null; form.files[i] = null; form.previews[i] = null; return drawSlots(); }
+    const s = ev.target.closest('[data-slot]'); if (!s) return;
+    slotPick = +s.dataset.slot; $('pfile').click();
+  };
+  $('pfile').onchange = (e) => {
+    const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+    if (!f.type.startsWith('image/')) return alert('Escolha uma imagem.');
+    form.files[slotPick] = f; form.previews[slotPick] = URL.createObjectURL(f); drawSlots();
+  };
+  const box = $('pstatus');
   box.onclick = (ev) => {
     const b = ev.target.closest('.chip'); if (!b) return;
     box.querySelectorAll('.chip').forEach((x) => x.classList.remove('on'));
-    b.classList.add('on'); set(b.dataset.v);
+    b.classList.add('on'); form.status = b.dataset.v;
   };
+  $('psave').onclick = saveProfile;
+  if (editing) $('pcancel').onclick = afterLogin; else $('pout').onclick = signOut;
 }
 
-async function join() {
-  const code = document.getElementById('jcode').value.trim().toUpperCase();
-  const name = document.getElementById('jname').value.trim();
-  const age = parseInt(document.getElementById('jage').value, 10);
-  if (!code || !name) return alert('Informe o código da festa e seu nome.');
+function drawSlots() {
+  $('slots').innerHTML = [0, 1, 2].map((i) => {
+    const src = form.previews[i] || form.photos[i];
+    return `<div class="slot" data-slot="${i}">${src ? `<img src="${esc(src)}" alt=""><button class="x" data-rm="${i}">✕</button>` : '+'}</div>`;
+  }).join('');
+}
+
+async function saveProfile() {
+  const name = $('pname').value.trim();
+  const age = parseInt($('page').value, 10);
+  const bio = $('pbio').value.trim();
+  const count = [0, 1, 2].filter((i) => form.files[i] || form.photos[i]).length;
+  if (!name) return alert('Informe seu nome.');
   if (!age || age < 18) return alert('O Misty é só para maiores de 18 anos.');
-  const btn = document.getElementById('jgo');
-  const reset = () => { btn.disabled = false; btn.textContent = 'Entrar na festa'; };
-  btn.disabled = true; btn.textContent = 'Entrando...';
-  const { data: party } = await sb.from('parties').select('code').eq('code', code).maybeSingle();
-  if (!party) { reset(); return alert('Festa não encontrada. Confira o código.'); }
-  let photo_url = null;
-  if (jFile) {
-    try {
-      const blob = await resizeToBlob(jFile);
-      const path = `${uid}/avatar.jpg`;
-      const { error: ue } = await sb.storage.from('avatars').upload(path, blob, { upsert: true, contentType: 'image/jpeg' });
-      if (ue) throw ue;
-      photo_url = sb.storage.from('avatars').getPublicUrl(path).data.publicUrl + '?v=' + Date.now();
-    } catch (e) { reset(); return alert('Erro na foto: ' + (e.message || e)); }
+  if (count < 1) return alert('Coloque pelo menos 1 foto.');
+  const btn = $('psave'); btn.disabled = true; btn.textContent = 'Salvando...';
+  try {
+    const urls = [];
+    for (let i = 0; i < 3; i++) {
+      if (form.files[i]) {
+        const blob = await resizeToBlob(form.files[i]);
+        const path = `${uid}/${Date.now()}_${i}.jpg`;
+        const { error } = await sb.storage.from('avatars').upload(path, blob, { contentType: 'image/jpeg' });
+        if (error) throw error;
+        urls.push(sb.storage.from('avatars').getPublicUrl(path).data.publicUrl);
+      } else if (form.photos[i]) urls.push(form.photos[i]);
+    }
+    const { data, error } = await sb.from('profiles').upsert({ id: uid, name, age, bio, status: form.status, photos: urls }).select().single();
+    if (error) throw error;
+    const keep = urls.map(pathFromUrl);
+    const old = ((me && me.photos) || []).map(pathFromUrl).filter((p) => p && !keep.includes(p));
+    if (old.length) { try { await sb.storage.from('avatars').remove(old); } catch (e) {} }
+    me = data;
+    await afterLogin();
+  } catch (e) {
+    btn.disabled = false; btn.textContent = 'Salvar perfil';
+    alert('Erro ao salvar: ' + (e.message || e));
   }
-  const { data, error } = await sb.from('profiles')
-    .upsert({ id: uid, party_code: code, name, age, status: jStatus, emoji: jEmoji, photo_url }).select().single();
-  if (error) { reset(); return alert('Erro: ' + error.message); }
-  me = data; startApp();
+}
+
+// ---------- entrar na festa ----------
+function showJoinParty() {
+  app.innerHTML = `
+  <div class="scroll">
+    <h1 class="hero" style="font-size:32px">Oi, ${esc(me.name)}!</h1>
+    <p class="sub">Digite o código da festa pra ver quem está lá.</p>
+    <input id="jcode" placeholder="Código da festa" autocapitalize="characters" autocomplete="off">
+    <button class="btn big" id="jgo" style="margin-top:4px">Entrar na festa</button>
+    <button class="link acc" id="jedit" style="width:100%;margin-top:16px">Editar meu perfil</button>
+    <button class="link" id="jout" style="width:100%">Sair da conta</button>
+  </div>`;
+  $('jgo').onclick = joinParty;
+  $('jcode').onkeydown = (e) => { if (e.key === 'Enter') joinParty(); };
+  $('jedit').onclick = () => showProfileForm(true);
+  $('jout').onclick = signOut;
+}
+
+async function joinParty() {
+  const code = $('jcode').value.trim().toUpperCase();
+  if (!code) return alert('Digite o código da festa.');
+  const btn = $('jgo'); btn.disabled = true; btn.textContent = 'Entrando...';
+  const { error } = await sb.rpc('join_party', { p_code: code });
+  if (error) { btn.disabled = false; btn.textContent = 'Entrar na festa'; return alert(error.message); }
+  partyCode = code; startApp();
 }
 
 // ---------- app ----------
 function startApp() {
-  tab = 'people'; other = null;
-  renderShell();
-  refresh();
+  tab = 'people'; other = null; photoIdx = 0;
+  renderShell(); refresh();
   if (channel) sb.removeChannel(channel);
   channel = sb.channel('misty-live')
-    .on('postgres_changes', { event: '*', schema: 'public', table: 'profiles' }, refresh)
-    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'likes' }, refresh)
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'party_members' }, refreshSoon)
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'profiles' }, refreshSoon)
+    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'likes' }, refreshSoon)
     .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, onMessage)
     .subscribe();
 }
 
 function renderShell() {
   app.innerHTML = `
-  <div class="row bar"><h1 class="logo">misty</h1><button class="link" id="leave">Sair da festa</button></div>
+  <div class="row bar"><h1 class="logo">misty</h1><span style="color:var(--muted);font-size:13px">festa ${esc(partyCode)}</span></div>
   <div class="scroll" id="main"></div>
-  <div class="tabs"><button id="t-people">Pessoas</button><button id="t-matches">Matches</button></div>`;
-  document.getElementById('leave').onclick = leave;
-  document.getElementById('t-people').onclick = () => { tab = 'people'; renderMain(); };
-  document.getElementById('t-matches').onclick = () => { tab = 'matches'; renderMain(); };
+  <div class="tabs"><button id="t-people">Pessoas</button><button id="t-matches">Matches</button><button id="t-me">Perfil</button></div>`;
+  [['people', 't-people'], ['matches', 't-matches'], ['me', 't-me']].forEach(([k, id]) => { $(id).onclick = () => { tab = k; photoIdx = 0; renderMain(); }; });
   renderMain();
 }
 
+function refreshSoon() { clearTimeout(timer); timer = setTimeout(refresh, 300); }
+
 async function refresh() {
-  if (!me) return;
-  const { data: ps } = await sb.from('profiles').select('*').eq('party_code', me.party_code).neq('id', me.id).order('created_at', { ascending: false });
-  const { data: ls } = await sb.from('likes').select('from_id,to_id').or(`from_id.eq.${me.id},to_id.eq.${me.id}`);
-  people = (ps || []).filter((p) => !blocked.has(p.id));
-  const mine = new Set((ls || []).filter((l) => l.from_id === me.id).map((l) => l.to_id));
-  liked = mine;
-  const matchIds = new Set((ls || []).filter((l) => l.to_id === me.id && mine.has(l.from_id)).map((l) => l.from_id));
-  matches = people.filter((p) => matchIds.has(p.id));
+  if (!me || !partyCode) return;
+  const [m, l] = await Promise.all([
+    sb.from('party_members').select('user_id').eq('party_code', partyCode).neq('user_id', uid),
+    sb.from('likes').select('from_id,to_id').or(`from_id.eq.${uid},to_id.eq.${uid}`),
+  ]);
+  const memberIds = (m.data || []).map((x) => x.user_id);
+  const ls = l.data || [];
+  liked = new Set(ls.filter((x) => x.from_id === uid).map((x) => x.to_id));
+  const matchIds = ls.filter((x) => x.to_id === uid && liked.has(x.from_id)).map((x) => x.from_id).filter((id) => !blocked.has(id));
+  const ids = [...new Set([...memberIds, ...matchIds])];
+  let profs = [];
+  if (ids.length) { const { data } = await sb.from('profiles').select('*').in('id', ids); profs = data || []; }
+  const byId = new Map(profs.map((p) => [p.id, p]));
+  people = memberIds.filter((id) => !blocked.has(id)).map((id) => byId.get(id)).filter(Boolean);
+  matches = matchIds.map((id) => byId.get(id)).filter(Boolean);
   if (!other) renderMain();
 }
 
+const deck = () => people.filter((p) => !liked.has(p.id) && !passed.has(p.id));
+
 function renderMain() {
-  const main = document.getElementById('main'); if (!main) return;
-  document.getElementById('t-people').className = tab === 'people' ? 'on' : '';
-  document.getElementById('t-matches').className = tab === 'matches' ? 'on' : '';
+  const main = $('main'); if (!main) return;
+  ['people', 'matches', 'me'].forEach((k) => { $('t-' + k).className = tab === k ? 'on' : ''; });
   if (tab === 'people') {
-    main.innerHTML = people.length ? people.map((p) => `
-      <div class="card">
-        ${av(p)}
-        <div class="info"><div class="nm">${esc(p.name)}, ${p.age}</div><div class="st">${esc(p.status)}</div></div>
-        <button class="btn" data-like="${p.id}" ${liked.has(p.id) ? 'disabled' : ''}>${liked.has(p.id) ? 'Curtido' : 'Curtir'}</button>
-        <button class="link" data-block="${p.id}" title="Bloquear">⋯</button>
-      </div>`).join('') : `<div class="empty">Ninguém por aqui ainda. Chame a galera com o código <b>${esc(me.party_code)}</b>.</div>`;
+    const list = deck(), p = list[0];
+    if (!p) {
+      main.innerHTML = `<div class="empty">${people.length ? 'Você já viu todo mundo por enquanto. Volte daqui a pouco, a festa está só começando! 🎉' : 'Ninguém por aqui ainda. Chame a galera com o código <b>' + esc(partyCode) + '</b>.'}</div>`;
+      main.onclick = null; return;
+    }
+    const n = (p.photos || []).length, i = n ? photoIdx % n : 0;
+    main.innerHTML = `<div class="deck">
+      <div class="pic" id="pic">
+        ${n ? `<img src="${esc(p.photos[i])}" alt="">` : '<div class="nopic">👤</div>'}
+        ${n > 1 ? `<div class="dots">${p.photos.map((_, k) => `<span class="${k === i ? 'on' : ''}"></span>`).join('')}</div>` : ''}
+        <div class="shade"><div class="pn">${esc(p.name)}, ${p.age}</div><div class="ps">${esc(p.status)}</div></div>
+      </div>
+      ${p.bio ? `<p class="bio">${esc(p.bio)}</p>` : ''}
+      <div class="acts"><button class="round no" data-pass="${p.id}">✕</button><button class="round yes" data-like="${p.id}">♥</button></div>
+      <button class="link" data-block="${p.id}" style="align-self:center">Bloquear</button>
+      <div class="cnt">${list.length} para ver</div>
+    </div>`;
     main.onclick = (ev) => {
       const l = ev.target.closest('[data-like]'); if (l) return like(l.dataset.like);
+      const ps = ev.target.closest('[data-pass]'); if (ps) return pass(ps.dataset.pass);
       const b = ev.target.closest('[data-block]'); if (b) return block(b.dataset.block);
+      if (ev.target.closest('#pic') && n > 1) { photoIdx++; renderMain(); }
     };
-  } else {
+  } else if (tab === 'matches') {
     main.innerHTML = matches.length ? matches.map((p) => `
       <div class="card" data-chat="${p.id}" style="cursor:pointer">
-        ${av(p)}
-        <div class="info"><div class="nm">${esc(p.name)}</div></div>
+        ${avatar(p)}
+        <div class="info"><div class="nm">${esc(p.name)}, ${p.age}</div><div class="st">${esc(p.status)}</div></div>
         <span style="color:var(--accent);font-weight:600">Conversar</span>
       </div>`).join('') : '<div class="empty">Nenhum match ainda. Curta algumas pessoas na aba Pessoas.</div>';
     main.onclick = (ev) => { const c = ev.target.closest('[data-chat]'); if (c) openChat(c.dataset.chat); };
+  } else {
+    main.innerHTML = `
+      <div class="card">${avatar(me, 72)}<div class="info"><div class="nm">${esc(me.name)}, ${me.age}</div><div class="st">${esc(me.status)}</div></div></div>
+      ${me.bio ? `<p class="bio" style="margin-bottom:16px">${esc(me.bio)}</p>` : ''}
+      <button class="btn big sec" id="b-edit" style="margin-top:0">Editar perfil</button>
+      <button class="btn big sec" id="b-leave">Trocar de festa</button>
+      <button class="btn big sec" id="b-out">Sair da conta</button>
+      <button class="link" id="b-del" style="width:100%;margin-top:16px;color:var(--accent2)">Apagar meu perfil</button>`;
+    main.onclick = null;
+    $('b-edit').onclick = () => showProfileForm(true);
+    $('b-leave').onclick = leaveParty;
+    $('b-out').onclick = signOut;
+    $('b-del').onclick = deleteMe;
   }
 }
 
+function pass(id) { passed.add(id); saveSet('misty_passed', passed); photoIdx = 0; renderMain(); }
+
 async function like(id) {
-  liked.add(id); renderMain();
-  const { error } = await sb.from('likes').insert({ from_id: me.id, to_id: id });
+  liked.add(id); photoIdx = 0; renderMain();
+  const { error } = await sb.from('likes').insert({ from_id: uid, to_id: id });
   if (error) { liked.delete(id); renderMain(); return alert('Erro: ' + error.message); }
-  const { data } = await sb.from('likes').select('from_id').eq('from_id', id).eq('to_id', me.id).maybeSingle();
+  const { data } = await sb.from('likes').select('from_id').eq('from_id', id).eq('to_id', uid).maybeSingle();
   const p = people.find((x) => x.id === id);
-  if (data && p) { alert('Deu match com ' + p.name + '! 🎉 Veja na aba Matches.'); refresh(); }
+  if (data && p) alert('Deu match com ' + p.name + '! 🎉 Veja na aba Matches.');
+  refresh();
 }
 
 function block(id) {
   const p = people.find((x) => x.id === id);
   if (!p || !confirm('Bloquear ' + p.name + '? Essa pessoa deixa de aparecer para você.')) return;
-  blocked.add(id);
-  try { localStorage.setItem('misty_blocked', JSON.stringify([...blocked])); } catch (e) {}
+  blocked.add(id); saveSet('misty_blocked', blocked); photoIdx = 0;
   people = people.filter((x) => x.id !== id); matches = matches.filter((x) => x.id !== id);
   renderMain();
 }
 
-async function leave() {
-  if (!confirm('Sair da festa? Seu perfil e sua foto serão apagados.')) return;
-  try { await sb.storage.from('avatars').remove([`${me.id}/avatar.jpg`]); } catch (e) {}
-  await sb.from('profiles').delete().eq('id', me.id);
+async function leaveParty() {
+  if (!confirm('Sair desta festa? Seu perfil continua salvo.')) return;
+  await sb.from('party_members').delete().eq('user_id', uid);
   if (channel) { sb.removeChannel(channel); channel = null; }
-  me = null; other = null; people = []; matches = []; liked = new Set();
-  showJoin();
+  partyCode = null; people = []; matches = [];
+  showJoinParty();
+}
+
+async function deleteMe() {
+  if (!confirm('Apagar seu perfil, suas fotos, curtidas e conversas? Isso não pode ser desfeito.')) return;
+  try {
+    const paths = (me.photos || []).map(pathFromUrl).filter(Boolean);
+    if (paths.length) await sb.storage.from('avatars').remove(paths);
+    const { error } = await sb.from('profiles').delete().eq('id', uid);
+    if (error) throw error;
+  } catch (e) { return alert('Erro ao apagar: ' + (e.message || e)); }
+  alert('Seu perfil foi apagado.');
+  await signOut();
 }
 
 // ---------- chat ----------
 async function openChat(id) {
   other = matches.find((p) => p.id === id) || people.find((p) => p.id === id);
   if (!other) return;
-  const pair = `and(from_id.eq.${me.id},to_id.eq.${other.id}),and(from_id.eq.${other.id},to_id.eq.${me.id})`;
+  const pair = `and(from_id.eq.${uid},to_id.eq.${other.id}),and(from_id.eq.${other.id},to_id.eq.${uid})`;
   const { data } = await sb.from('messages').select('*').or(pair).order('created_at');
   msgs = data || [];
   app.innerHTML = `
-  <div class="chathead"><button id="back">Voltar</button>${av(other, 36)}<b style="font-size:18px">${esc(other.name)}</b></div>
+  <div class="chathead"><button id="back">Voltar</button>${avatar(other, 36)}<b style="font-size:18px">${esc(other.name)}</b></div>
   <div class="scroll" id="msgs"></div>
   <div class="chatbar"><input id="mtext" placeholder="Mensagem" maxlength="1000" autocomplete="off"><button class="btn" id="msend">Enviar</button></div>`;
-  document.getElementById('back').onclick = () => { other = null; renderShell(); refresh(); };
-  document.getElementById('msend').onclick = send;
-  document.getElementById('mtext').onkeydown = (e) => { if (e.key === 'Enter') send(); };
+  $('back').onclick = () => { other = null; renderShell(); refresh(); };
+  $('msend').onclick = send;
+  $('mtext').onkeydown = (e) => { if (e.key === 'Enter') send(); };
   drawMsgs();
 }
 
 function drawMsgs() {
-  const box = document.getElementById('msgs'); if (!box) return;
-  box.innerHTML = msgs.map((m) => `<div class="msg ${m.from_id === me.id ? 'me' : 'them'}">${esc(m.body)}</div>`).join('');
+  const box = $('msgs'); if (!box) return;
+  box.innerHTML = msgs.map((m) => `<div class="msg ${m.from_id === uid ? 'me' : 'them'}">${esc(m.body)}</div>`).join('');
   box.scrollTop = box.scrollHeight;
 }
 
 function onMessage(payload) {
   const m = payload.new;
   if (!other || !m) return;
-  const ok = (m.from_id === me.id && m.to_id === other.id) || (m.from_id === other.id && m.to_id === me.id);
+  const ok = (m.from_id === uid && m.to_id === other.id) || (m.from_id === other.id && m.to_id === uid);
   if (ok && !msgs.some((x) => x.id === m.id)) { msgs.push(m); drawMsgs(); }
 }
 
 async function send() {
-  const input = document.getElementById('mtext');
+  const input = $('mtext');
   const body = input.value.trim(); if (!body) return;
   input.value = '';
-  const { error } = await sb.from('messages').insert({ party_code: me.party_code, from_id: me.id, to_id: other.id, body });
+  const { error } = await sb.from('messages').insert({ from_id: uid, to_id: other.id, body });
   if (error) alert('Erro ao enviar: ' + error.message);
 }
 
