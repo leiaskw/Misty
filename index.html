@@ -18,10 +18,10 @@ html,body{height:100%;margin:0;background:var(--bg);color:var(--text);font-famil
 .logo{font-size:26px;font-weight:700;margin:0}
 .link{background:none;border:0;color:var(--muted);font-size:14px;cursor:pointer}
 .card{display:flex;align-items:center;gap:14px;background:var(--surface);border-radius:16px;padding:16px;margin-bottom:12px}
-.card .emo{font-size:34px}
 .card .info{flex:1;min-width:0}
 .card .nm{font-size:18px;font-weight:700}
 .card .st{color:var(--muted);margin-top:2px;font-size:14px}
+.av{border-radius:50%;object-fit:cover;background:var(--line);flex:none;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .btn{border:0;border-radius:20px;padding:10px 16px;font-weight:800;font-size:14px;background:var(--accent2);color:var(--bg);cursor:pointer}
 .btn:disabled{background:var(--line);color:var(--muted)}
 .big{width:100%;padding:16px;border-radius:14px;font-size:16px;margin-top:20px}
@@ -39,8 +39,8 @@ label{display:block;color:var(--muted);margin:8px 0}
 .msg.them{background:var(--surface)}
 .chatbar{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
 .chatbar input{margin:0;border-radius:20px}
-.chathead{display:flex;align-items:center;gap:16px;padding:16px;border-bottom:1px solid var(--line)}
-.chathead button{background:none;border:0;color:var(--accent);font-size:16px;cursor:pointer}
+.chathead{display:flex;align-items:center;gap:12px;padding:16px;border-bottom:1px solid var(--line)}
+.chathead button{background:none;border:0;color:var(--accent);font-size:16px;cursor:pointer;margin-right:4px}
 .hero{font-size:40px;font-weight:800;margin:20px 0 0}
 .sub{color:var(--muted);margin:0 0 28px}
 .center{display:flex;flex:1;align-items:center;justify-content:center;color:var(--muted);padding:20px;text-align:center}
@@ -65,12 +65,32 @@ const EMOJIS = ['😎', '🦋', '🔥', '🌙', '🍸', '👾', '🌸', '⚡'];
 
 let uid = null, me = null, tab = 'people', other = null;
 let people = [], liked = new Set(), matches = [], msgs = [], channel = null;
-let jStatus = STATUSES[1], jEmoji = EMOJIS[0];
+let jStatus = STATUSES[1], jEmoji = EMOJIS[0], jFile = null;
 let blocked = new Set();
 try { blocked = new Set(JSON.parse(localStorage.getItem('misty_blocked') || '[]')); } catch (e) {}
 
 const app = document.getElementById('app');
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const av = (p, px = 56) => p.photo_url
+  ? `<img class="av" style="width:${px}px;height:${px}px" src="${esc(p.photo_url)}" alt="">`
+  : `<div class="av" style="width:${px}px;height:${px}px;font-size:${Math.round(px * 0.55)}px">${p.emoji}</div>`;
+
+function resizeToBlob(file, size = 480) {
+  return new Promise((res, rej) => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      const s = Math.min(img.width, img.height);
+      const c = document.createElement('canvas');
+      c.width = c.height = size;
+      c.getContext('2d').drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, size, size);
+      URL.revokeObjectURL(url);
+      c.toBlob((b) => (b ? res(b) : rej(new Error('Falha ao processar a foto'))), 'image/jpeg', 0.8);
+    };
+    img.onerror = () => rej(new Error('Foto inválida'));
+    img.src = url;
+  });
+}
 
 // ---------- início ----------
 async function init() {
@@ -91,6 +111,7 @@ async function init() {
 
 // ---------- entrar na festa ----------
 function showJoin() {
+  jFile = null;
   app.innerHTML = `
   <div class="scroll">
     <h1 class="hero">misty</h1>
@@ -98,14 +119,27 @@ function showJoin() {
     <input id="jcode" placeholder="Código da festa" autocapitalize="characters" autocomplete="off">
     <input id="jname" placeholder="Seu nome" maxlength="30" autocomplete="off">
     <input id="jage" placeholder="Idade" inputmode="numeric" maxlength="2">
+    <label>Sua foto (opcional)</label>
+    <div class="row" style="gap:14px;margin-bottom:8px">
+      <div id="jprev" class="av" style="width:72px;height:72px;font-size:30px">📷</div>
+      <button class="chip" id="jpick" type="button" style="margin:0">Escolher foto</button>
+      <input type="file" id="jfile" accept="image/*" hidden>
+    </div>
     <label>Seu status</label>
     <div class="chips" id="jstatus">${STATUSES.map((s) => `<button class="chip ${s === jStatus ? 'on' : ''}" data-v="${esc(s)}">${esc(s)}</button>`).join('')}</div>
-    <label>Seu emoji</label>
+    <label>Seu emoji (aparece se você não pôr foto)</label>
     <div class="chips" id="jemoji">${EMOJIS.map((e) => `<button class="chip ${e === jEmoji ? 'on' : ''}" data-v="${e}" style="font-size:22px">${e}</button>`).join('')}</div>
     <button class="btn big" id="jgo">Entrar na festa</button>
   </div>`;
   pick('jstatus', (v) => { jStatus = v; });
   pick('jemoji', (v) => { jEmoji = v; });
+  document.getElementById('jpick').onclick = () => document.getElementById('jfile').click();
+  document.getElementById('jfile').onchange = (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    if (!f.type.startsWith('image/')) return alert('Escolha uma imagem.');
+    jFile = f;
+    document.getElementById('jprev').innerHTML = `<img src="${URL.createObjectURL(f)}" style="width:100%;height:100%;object-fit:cover" alt="">`;
+  };
   document.getElementById('jgo').onclick = join;
 }
 
@@ -124,12 +158,24 @@ async function join() {
   const age = parseInt(document.getElementById('jage').value, 10);
   if (!code || !name) return alert('Informe o código da festa e seu nome.');
   if (!age || age < 18) return alert('O Misty é só para maiores de 18 anos.');
-  const btn = document.getElementById('jgo'); btn.disabled = true; btn.textContent = 'Entrando...';
+  const btn = document.getElementById('jgo');
+  const reset = () => { btn.disabled = false; btn.textContent = 'Entrar na festa'; };
+  btn.disabled = true; btn.textContent = 'Entrando...';
   const { data: party } = await sb.from('parties').select('code').eq('code', code).maybeSingle();
-  if (!party) { btn.disabled = false; btn.textContent = 'Entrar na festa'; return alert('Festa não encontrada. Confira o código.'); }
+  if (!party) { reset(); return alert('Festa não encontrada. Confira o código.'); }
+  let photo_url = null;
+  if (jFile) {
+    try {
+      const blob = await resizeToBlob(jFile);
+      const path = `${uid}/avatar.jpg`;
+      const { error: ue } = await sb.storage.from('avatars').upload(path, blob, { upsert: true, contentType: 'image/jpeg' });
+      if (ue) throw ue;
+      photo_url = sb.storage.from('avatars').getPublicUrl(path).data.publicUrl + '?v=' + Date.now();
+    } catch (e) { reset(); return alert('Erro na foto: ' + (e.message || e)); }
+  }
   const { data, error } = await sb.from('profiles')
-    .upsert({ id: uid, party_code: code, name, age, status: jStatus, emoji: jEmoji }).select().single();
-  if (error) { btn.disabled = false; btn.textContent = 'Entrar na festa'; return alert('Erro: ' + error.message); }
+    .upsert({ id: uid, party_code: code, name, age, status: jStatus, emoji: jEmoji, photo_url }).select().single();
+  if (error) { reset(); return alert('Erro: ' + error.message); }
   me = data; startApp();
 }
 
@@ -176,7 +222,7 @@ function renderMain() {
   if (tab === 'people') {
     main.innerHTML = people.length ? people.map((p) => `
       <div class="card">
-        <div class="emo">${p.emoji}</div>
+        ${av(p)}
         <div class="info"><div class="nm">${esc(p.name)}, ${p.age}</div><div class="st">${esc(p.status)}</div></div>
         <button class="btn" data-like="${p.id}" ${liked.has(p.id) ? 'disabled' : ''}>${liked.has(p.id) ? 'Curtido' : 'Curtir'}</button>
         <button class="link" data-block="${p.id}" title="Bloquear">⋯</button>
@@ -188,7 +234,7 @@ function renderMain() {
   } else {
     main.innerHTML = matches.length ? matches.map((p) => `
       <div class="card" data-chat="${p.id}" style="cursor:pointer">
-        <div class="emo">${p.emoji}</div>
+        ${av(p)}
         <div class="info"><div class="nm">${esc(p.name)}</div></div>
         <span style="color:var(--accent);font-weight:600">Conversar</span>
       </div>`).join('') : '<div class="empty">Nenhum match ainda. Curta algumas pessoas na aba Pessoas.</div>';
@@ -215,7 +261,8 @@ function block(id) {
 }
 
 async function leave() {
-  if (!confirm('Sair da festa? Seu perfil será apagado.')) return;
+  if (!confirm('Sair da festa? Seu perfil e sua foto serão apagados.')) return;
+  try { await sb.storage.from('avatars').remove([`${me.id}/avatar.jpg`]); } catch (e) {}
   await sb.from('profiles').delete().eq('id', me.id);
   if (channel) { sb.removeChannel(channel); channel = null; }
   me = null; other = null; people = []; matches = []; liked = new Set();
@@ -230,7 +277,7 @@ async function openChat(id) {
   const { data } = await sb.from('messages').select('*').or(pair).order('created_at');
   msgs = data || [];
   app.innerHTML = `
-  <div class="chathead"><button id="back">Voltar</button><b style="font-size:18px">${other.emoji} ${esc(other.name)}</b></div>
+  <div class="chathead"><button id="back">Voltar</button>${av(other, 36)}<b style="font-size:18px">${esc(other.name)}</b></div>
   <div class="scroll" id="msgs"></div>
   <div class="chatbar"><input id="mtext" placeholder="Mensagem" maxlength="1000" autocomplete="off"><button class="btn" id="msend">Enviar</button></div>`;
   document.getElementById('back').onclick = () => { other = null; renderShell(); refresh(); };
